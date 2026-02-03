@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Personal Blog</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+    <div class="logo">
+        <h2>My Personal Blog</h2>
+        <p>My Life Through Words</p>
+    </div>
+
+    <div class="nav-actions">
+        <form method="GET" action="/">
+            <input
+                type="text"
+                name="q"
+                placeholder="Search posts..."
+                class="search-box"
+                value="{{ request.args.get('q', '') }}"
+            >
+        </form>
+
+        {% if session.get('admin') %}
+            <a href="/admin" class="write-btn">Admin Portal</a>
+            <a href="/logout" class="write-btn" style="background:#b84c3a">Logout</a>
+        {% else %}
+    <a href="/login" class="write-btn">Admin Login</a>
+{% endif %}
+
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Welcome to My Blog</h1>
+    <p>Turning moments into meaning, one word at a time.</p>
+</section>
+
+<!-- POSTS -->
+<section class="posts">
+
+    {% if posts|length == 0 %}
+        <div class="empty">
+            <h2>No posts yet</h2>
+            <p>Start sharing your thoughts with the world!</p>
+
+            {% if session.get('admin') %}
+                <a href="/admin" class="primary-btn">Write Your First Post</a>
+            {% endif %}
+        </div>
+    {% else %}
+
+        {% for post in posts %}
+            <div class="post-card">
+                <h2>{{ post.title }}</h2>
+                <p>{{ post.content }}</p>
+
+                {% if post.created_at %}
+                    <p style="font-size: 14px; color: #8a6f5a; margin-top: 10px;">
+                        Posted on {{ post.created_at.strftime('%d %b %Y, %I:%M %p') }}
+                    </p>
+                {% else %}
+                    <p style="font-size: 14px; color: #8a6f5a; margin-top: 10px;">
+                        Posted by Admin
+                    </p>
+                {% endif %}
+
+                <!-- EDIT / DELETE (ADMIN ONLY) -->
+                {% if session.get('admin') %}
+                        <div class="action-buttons">
+    <a href="/edit/{{ post._id }}" class="action-btn">Edit</a>
+
+    <a href="/delete/{{ post._id }}"
+       class="action-btn delete"
+       onclick="return confirm('Delete this post?')">
+        Delete
+    </a>
+</div>
+
+                          
+                {% endif %}
+            </div>
+        {% endfor %}
+
+    {% endif %}
+
+</section>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add New Post</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <h2>My Personal Blog</h2>
+        <p>Thoughts, stories, and ideas</p>
+    </div>
+
+    <div class="nav-actions">
+        <a href="/" class="write-btn">Home</a>
+    </div>
+</header>
+
+<section class="admin-container">
+    <div class="admin-card">
+        <h1>Add New Post</h1>
+
+        <form method="POST">
+            <input 
+                type="text" 
+                name="title" 
+                placeholder="Post title" 
+                required
+            >
+
+            <textarea 
+                name="content" 
+                placeholder="Write your post here..." 
+                rows="8"
+                required
+            ></textarea>
+
+            <button type="submit" class="primary-btn">
+                Publish Post
+            </button>
+        </form>
+    </div>
+</section>
+
+</body>
+</html>

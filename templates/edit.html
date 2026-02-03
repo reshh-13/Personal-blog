@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Post</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <h2>My Personal Blog</h2>
+    </div>
+    <div class="nav-actions">
+        <a href="/" class="write-btn">Home</a>
+    </div>
+</header>
+
+<section class="admin-container">
+    <div class="admin-card">
+        <h1>Edit Post</h1>
+
+        <form method="POST">
+            <input type="text" name="title" value="{{ post.title }}" required>
+            <textarea name="content" rows="8" required>{{ post.content }}</textarea>
+            <button type="submit" class="primary-btn">Update Post</button>
+        </form>
+    </div>
+</section>
+
+</body>
+</html>
